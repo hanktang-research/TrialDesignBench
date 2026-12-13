@@ -1,0 +1,19 @@
+model,config,category,at_node,trials_per_run
+gpt-5,D,W3 skipped a node,dose_optimization,1.0
+gpt-5,E,W3 skipped a node,dose_optimization,1.7
+o3,D,W3 skipped a node,dose_optimization,4.0
+o3,E,W3 skipped a node,dose_optimization,9.0
+o3,E,W6 answer is not one of the node's options,obd_late_onset,0.3
+gpt-oss-120b,D,W2 took a branch that contradicts its own answer,mtd_modality,5.0
+gpt-oss-120b,D,W3 skipped a node,dose_optimization,24.0
+gpt-oss-120b,D,W3 skipped a node,mtd_prior_info,14.3
+gpt-oss-120b,D,W5 other node-order error,mtd_comb_target,6.3
+gpt-oss-120b,E,W2 took a branch that contradicts its own answer,mtd_modality,3.3
+gpt-oss-120b,E,W3 skipped a node,dose_optimization,10.3
+gpt-oss-120b,E,W3 skipped a node,mtd_prior_info,2.0
+gpt-oss-120b,E,W5 other node-order error,mtd_comb_target,1.7
+llama-4-maverick,D,W4 unknown node name,mtd_prior_info,0.3
+llama-4-maverick,E,W2 took a branch that contradicts its own answer,mtd_modality,0.7
+llama-4-maverick,E,W4 unknown node name,mtd_late_onset,0.3
+llama-4-maverick,E,W4 unknown node name,mtd_modality,0.3
+llama-4-maverick,E,W4 unknown node name,mtd_prior_info,0.3

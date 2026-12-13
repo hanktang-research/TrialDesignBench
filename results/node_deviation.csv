@@ -1,0 +1,273 @@
+model,config,node,reference_branch,answers,deviation_rate
+claude-opus-5,D,dose_finding_gate,In scope,1420,0.0
+claude-opus-5,D,dose_finding_gate,all,1420,0.0
+claude-opus-5,D,dose_optimization,MTD,1402,0.0
+claude-opus-5,D,dose_optimization,OBD,18,0.0
+claude-opus-5,D,dose_optimization,all,1420,0.0
+claude-opus-5,D,mtd_comb_target,Single MTD,94,0.0
+claude-opus-5,D,mtd_comb_target,all,94,0.0
+claude-opus-5,D,mtd_late_onset,A/I < 3,1039,0.038
+claude-opus-5,D,mtd_late_onset,A/I >= 3,54,0.519
+claude-opus-5,D,mtd_late_onset,all,1093,0.062
+claude-opus-5,D,mtd_modality,Combination,279,0.663
+claude-opus-5,D,mtd_modality,Single agent,1123,0.012
+claude-opus-5,D,mtd_modality,all,1402,0.142
+claude-opus-5,D,mtd_prior_info,No,1109,0.009
+claude-opus-5,D,mtd_prior_info,all,1109,0.009
+claude-opus-5,D,mtd_tox_multiplicity,Single,1100,0.005
+claude-opus-5,D,mtd_tox_multiplicity,all,1100,0.005
+claude-opus-5,D,obd_utility,No,12,0.0
+claude-opus-5,D,obd_utility,Yes,6,1.0
+claude-opus-5,D,obd_utility,all,18,0.333
+claude-opus-5,E,dose_finding_gate,In scope,1440,0.0
+claude-opus-5,E,dose_finding_gate,all,1440,0.0
+claude-opus-5,E,dose_optimization,MTD,1422,0.0
+claude-opus-5,E,dose_optimization,OBD,18,0.0
+claude-opus-5,E,dose_optimization,all,1440,0.0
+claude-opus-5,E,mtd_comb_target,Single MTD,216,0.0
+claude-opus-5,E,mtd_comb_target,all,216,0.0
+claude-opus-5,E,mtd_late_onset,A/I < 3,1081,0.0
+claude-opus-5,E,mtd_late_onset,A/I >= 3,57,0.0
+claude-opus-5,E,mtd_late_onset,all,1138,0.0
+claude-opus-5,E,mtd_modality,Combination,279,0.226
+claude-opus-5,E,mtd_modality,Single agent,1143,0.0
+claude-opus-5,E,mtd_modality,all,1422,0.044
+claude-opus-5,E,mtd_prior_info,No,1143,0.004
+claude-opus-5,E,mtd_prior_info,all,1143,0.004
+claude-opus-5,E,mtd_tox_multiplicity,Single,1138,0.0
+claude-opus-5,E,mtd_tox_multiplicity,all,1138,0.0
+claude-opus-5,E,obd_late_onset,No,3,0.0
+claude-opus-5,E,obd_late_onset,all,3,0.0
+claude-opus-5,E,obd_mtd_secondary,No,3,0.0
+claude-opus-5,E,obd_mtd_secondary,all,3,0.0
+claude-opus-5,E,obd_utility,No,12,0.0
+claude-opus-5,E,obd_utility,Yes,6,0.5
+claude-opus-5,E,obd_utility,all,18,0.167
+gpt-5,D,dose_finding_gate,In scope,1429,0.0
+gpt-5,D,dose_finding_gate,all,1429,0.0
+gpt-5,D,dose_optimization,MTD,1408,0.001
+gpt-5,D,dose_optimization,OBD,18,0.167
+gpt-5,D,dose_optimization,all,1426,0.004
+gpt-5,D,mtd_comb_target,Single MTD,98,0.0
+gpt-5,D,mtd_comb_target,all,98,0.0
+gpt-5,D,mtd_late_onset,A/I < 3,1020,0.054
+gpt-5,D,mtd_late_onset,A/I >= 3,54,0.574
+gpt-5,D,mtd_late_onset,all,1074,0.08
+gpt-5,D,mtd_modality,Combination,279,0.649
+gpt-5,D,mtd_modality,Single agent,1130,0.043
+gpt-5,D,mtd_modality,all,1409,0.163
+gpt-5,D,mtd_prior_info,No,1081,0.004
+gpt-5,D,mtd_prior_info,all,1081,0.004
+gpt-5,D,mtd_tox_multiplicity,Single,1077,0.003
+gpt-5,D,mtd_tox_multiplicity,all,1077,0.003
+gpt-5,D,obd_utility,No,12,0.083
+gpt-5,D,obd_utility,Yes,3,1.0
+gpt-5,D,obd_utility,all,15,0.267
+gpt-5,E,dose_finding_gate,In scope,1447,0.0
+gpt-5,E,dose_finding_gate,all,1447,0.0
+gpt-5,E,dose_optimization,MTD,1424,0.004
+gpt-5,E,dose_optimization,OBD,18,0.056
+gpt-5,E,dose_optimization,all,1442,0.004
+gpt-5,E,mtd_comb_target,Single MTD,247,0.0
+gpt-5,E,mtd_comb_target,all,247,0.0
+gpt-5,E,mtd_late_onset,A/I < 3,1082,0.0
+gpt-5,E,mtd_late_onset,A/I >= 3,57,0.0
+gpt-5,E,mtd_late_onset,all,1139,0.0
+gpt-5,E,mtd_modality,Combination,279,0.115
+gpt-5,E,mtd_modality,Single agent,1145,0.0
+gpt-5,E,mtd_modality,all,1424,0.022
+gpt-5,E,mtd_prior_info,No,1145,0.005
+gpt-5,E,mtd_prior_info,all,1145,0.005
+gpt-5,E,mtd_tox_multiplicity,Single,1139,0.0
+gpt-5,E,mtd_tox_multiplicity,all,1139,0.0
+gpt-5,E,obd_late_onset,No,3,0.0
+gpt-5,E,obd_late_onset,all,3,0.0
+gpt-5,E,obd_mtd_secondary,No,3,0.0
+gpt-5,E,obd_mtd_secondary,all,3,0.0
+gpt-5,E,obd_utility,No,12,0.0
+gpt-5,E,obd_utility,Yes,5,0.4
+gpt-5,E,obd_utility,all,17,0.118
+o3,D,dose_finding_gate,In scope,1442,0.0
+o3,D,dose_finding_gate,all,1442,0.0
+o3,D,dose_optimization,MTD,1412,0.001
+o3,D,dose_optimization,OBD,18,0.167
+o3,D,dose_optimization,all,1430,0.003
+o3,D,mtd_comb_target,Single MTD,93,0.0
+o3,D,mtd_comb_target,all,93,0.0
+o3,D,mtd_late_onset,A/I < 3,1044,0.068
+o3,D,mtd_late_onset,A/I >= 3,54,0.537
+o3,D,mtd_late_onset,all,1098,0.091
+o3,D,mtd_modality,Combination,279,0.667
+o3,D,mtd_modality,Single agent,1144,0.032
+o3,D,mtd_modality,all,1423,0.157
+o3,D,mtd_prior_info,No,1107,0.004
+o3,D,mtd_prior_info,all,1107,0.004
+o3,D,mtd_tox_multiplicity,Single,1103,0.005
+o3,D,mtd_tox_multiplicity,all,1103,0.005
+o3,D,obd_utility,No,12,0.0
+o3,D,obd_utility,Yes,3,1.0
+o3,D,obd_utility,all,15,0.2
+o3,E,dose_finding_gate,In scope,1455,0.0
+o3,E,dose_finding_gate,all,1455,0.0
+o3,E,dose_optimization,MTD,1410,0.001
+o3,E,dose_optimization,OBD,18,0.167
+o3,E,dose_optimization,all,1428,0.003
+o3,E,mtd_comb_target,Single MTD,248,0.0
+o3,E,mtd_comb_target,all,248,0.0
+o3,E,mtd_late_onset,A/I < 3,1092,0.0
+o3,E,mtd_late_onset,A/I >= 3,57,0.053
+o3,E,mtd_late_onset,all,1149,0.003
+o3,E,mtd_modality,Combination,279,0.111
+o3,E,mtd_modality,Single agent,1157,0.003
+o3,E,mtd_modality,all,1436,0.024
+o3,E,mtd_prior_info,No,1152,0.004
+o3,E,mtd_prior_info,all,1152,0.004
+o3,E,mtd_tox_multiplicity,Single,1147,0.0
+o3,E,mtd_tox_multiplicity,all,1147,0.0
+o3,E,obd_late_onset,No,2,0.0
+o3,E,obd_late_onset,all,2,0.0
+o3,E,obd_mtd_secondary,No,3,0.0
+o3,E,obd_mtd_secondary,all,3,0.0
+o3,E,obd_utility,No,12,0.0
+o3,E,obd_utility,Yes,3,0.0
+o3,E,obd_utility,all,15,0.0
+gpt-oss-120b,D,dose_finding_gate,In scope,1434,0.0
+gpt-oss-120b,D,dose_finding_gate,all,1434,0.0
+gpt-oss-120b,D,dose_optimization,MTD,1345,0.002
+gpt-oss-120b,D,dose_optimization,OBD,17,0.176
+gpt-oss-120b,D,dose_optimization,all,1362,0.004
+gpt-oss-120b,D,mtd_comb_target,Single MTD,192,0.0
+gpt-oss-120b,D,mtd_comb_target,all,192,0.0
+gpt-oss-120b,D,mtd_late_onset,A/I < 3,798,0.051
+gpt-oss-120b,D,mtd_late_onset,A/I >= 3,48,0.667
+gpt-oss-120b,D,mtd_late_onset,all,846,0.086
+gpt-oss-120b,D,mtd_modality,Combination,277,0.256
+gpt-oss-120b,D,mtd_modality,Single agent,1136,0.27
+gpt-oss-120b,D,mtd_modality,all,1413,0.268
+gpt-oss-120b,D,mtd_prior_info,No,798,0.003
+gpt-oss-120b,D,mtd_prior_info,all,798,0.003
+gpt-oss-120b,D,mtd_tox_multiplicity,Single,810,0.002
+gpt-oss-120b,D,mtd_tox_multiplicity,all,810,0.002
+gpt-oss-120b,D,obd_utility,No,12,0.0
+gpt-oss-120b,D,obd_utility,Yes,3,1.0
+gpt-oss-120b,D,obd_utility,all,15,0.2
+gpt-oss-120b,E,dose_finding_gate,In scope,1465,0.0
+gpt-oss-120b,E,dose_finding_gate,all,1465,0.0
+gpt-oss-120b,E,dose_optimization,MTD,1417,0.005
+gpt-oss-120b,E,dose_optimization,OBD,17,0.353
+gpt-oss-120b,E,dose_optimization,all,1434,0.009
+gpt-oss-120b,E,mtd_comb_target,Single MTD,258,0.0
+gpt-oss-120b,E,mtd_comb_target,all,258,0.0
+gpt-oss-120b,E,mtd_late_onset,A/I < 3,956,0.0
+gpt-oss-120b,E,mtd_late_onset,A/I >= 3,52,0.0
+gpt-oss-120b,E,mtd_late_onset,all,1008,0.0
+gpt-oss-120b,E,mtd_modality,Combination,279,0.065
+gpt-oss-120b,E,mtd_modality,Single agent,1161,0.14
+gpt-oss-120b,E,mtd_modality,all,1440,0.126
+gpt-oss-120b,E,mtd_prior_info,No,1000,0.003
+gpt-oss-120b,E,mtd_prior_info,all,1000,0.003
+gpt-oss-120b,E,mtd_tox_multiplicity,Single,1003,0.0
+gpt-oss-120b,E,mtd_tox_multiplicity,all,1003,0.0
+gpt-oss-120b,E,obd_late_onset,No,3,0.333
+gpt-oss-120b,E,obd_late_onset,all,3,0.333
+gpt-oss-120b,E,obd_mtd_secondary,No,3,0.0
+gpt-oss-120b,E,obd_mtd_secondary,all,3,0.0
+gpt-oss-120b,E,obd_utility,No,9,0.0
+gpt-oss-120b,E,obd_utility,Yes,3,0.0
+gpt-oss-120b,E,obd_utility,all,12,0.0
+llama-4-maverick,D,dose_finding_gate,In scope,1377,0.0
+llama-4-maverick,D,dose_finding_gate,all,1377,0.0
+llama-4-maverick,D,dose_optimization,MTD,1359,0.0
+llama-4-maverick,D,dose_optimization,OBD,18,0.167
+llama-4-maverick,D,dose_optimization,all,1377,0.002
+llama-4-maverick,D,mtd_comb_target,Single MTD,241,0.0
+llama-4-maverick,D,mtd_comb_target,all,241,0.0
+llama-4-maverick,D,mtd_late_onset,A/I < 3,959,0.076
+llama-4-maverick,D,mtd_late_onset,A/I >= 3,49,0.51
+llama-4-maverick,D,mtd_late_onset,all,1008,0.097
+llama-4-maverick,D,mtd_modality,Combination,267,0.097
+llama-4-maverick,D,mtd_modality,Single agent,1092,0.383
+llama-4-maverick,D,mtd_modality,all,1359,0.327
+llama-4-maverick,D,mtd_prior_info,No,975,0.002
+llama-4-maverick,D,mtd_prior_info,all,975,0.002
+llama-4-maverick,D,mtd_tox_multiplicity,Single,980,0.002
+llama-4-maverick,D,mtd_tox_multiplicity,all,980,0.002
+llama-4-maverick,D,obd_late_onset,No,3,0.0
+llama-4-maverick,D,obd_late_onset,all,3,0.0
+llama-4-maverick,D,obd_mtd_secondary,No,3,0.0
+llama-4-maverick,D,obd_mtd_secondary,all,3,0.0
+llama-4-maverick,D,obd_utility,No,12,0.5
+llama-4-maverick,D,obd_utility,Yes,3,0.333
+llama-4-maverick,D,obd_utility,all,15,0.467
+llama-4-maverick,E,dose_finding_gate,In scope,1452,0.0
+llama-4-maverick,E,dose_finding_gate,all,1452,0.0
+llama-4-maverick,E,dose_optimization,MTD,1434,0.0
+llama-4-maverick,E,dose_optimization,OBD,18,0.167
+llama-4-maverick,E,dose_optimization,all,1452,0.002
+llama-4-maverick,E,mtd_comb_target,Single MTD,270,0.0
+llama-4-maverick,E,mtd_comb_target,all,270,0.0
+llama-4-maverick,E,mtd_late_onset,A/I < 3,1086,0.009
+llama-4-maverick,E,mtd_late_onset,A/I >= 3,56,0.0
+llama-4-maverick,E,mtd_late_onset,all,1142,0.009
+llama-4-maverick,E,mtd_modality,Combination,277,0.022
+llama-4-maverick,E,mtd_modality,Single agent,1156,0.163
+llama-4-maverick,E,mtd_modality,all,1433,0.136
+llama-4-maverick,E,mtd_prior_info,No,1115,0.003
+llama-4-maverick,E,mtd_prior_info,all,1115,0.003
+llama-4-maverick,E,mtd_tox_multiplicity,Single,1117,0.0
+llama-4-maverick,E,mtd_tox_multiplicity,all,1117,0.0
+llama-4-maverick,E,obd_late_onset,No,3,0.0
+llama-4-maverick,E,obd_late_onset,all,3,0.0
+llama-4-maverick,E,obd_mtd_secondary,No,3,0.0
+llama-4-maverick,E,obd_mtd_secondary,all,3,0.0
+llama-4-maverick,E,obd_utility,No,12,0.0
+llama-4-maverick,E,obd_utility,Yes,3,0.0
+llama-4-maverick,E,obd_utility,all,15,0.0
+mean over models,D,dose_finding_gate,In scope,7102,0.0
+mean over models,D,dose_finding_gate,all,7102,0.0
+mean over models,D,dose_optimization,MTD,6926,0.001
+mean over models,D,dose_optimization,OBD,89,0.135
+mean over models,D,dose_optimization,all,7015,0.003
+mean over models,D,mtd_comb_target,Single MTD,718,0.0
+mean over models,D,mtd_comb_target,all,718,0.0
+mean over models,D,mtd_late_onset,A/I < 3,4860,0.057
+mean over models,D,mtd_late_onset,A/I >= 3,259,0.561
+mean over models,D,mtd_late_onset,all,5119,0.083
+mean over models,D,mtd_modality,Combination,1381,0.466
+mean over models,D,mtd_modality,Single agent,5625,0.148
+mean over models,D,mtd_modality,all,7006,0.211
+mean over models,D,mtd_prior_info,No,5070,0.004
+mean over models,D,mtd_prior_info,all,5070,0.004
+mean over models,D,mtd_tox_multiplicity,Single,5070,0.003
+mean over models,D,mtd_tox_multiplicity,all,5070,0.003
+mean over models,D,obd_utility,No,60,0.117
+mean over models,D,obd_utility,Yes,18,0.867
+mean over models,D,obd_utility,all,78,0.293
+mean over models,E,dose_finding_gate,In scope,7259,0.0
+mean over models,E,dose_finding_gate,all,7259,0.0
+mean over models,E,dose_optimization,MTD,7107,0.002
+mean over models,E,dose_optimization,OBD,89,0.149
+mean over models,E,dose_optimization,all,7196,0.004
+mean over models,E,mtd_comb_target,Single MTD,1239,0.0
+mean over models,E,mtd_comb_target,all,1239,0.0
+mean over models,E,mtd_late_onset,A/I < 3,5297,0.002
+mean over models,E,mtd_late_onset,A/I >= 3,279,0.011
+mean over models,E,mtd_late_onset,all,5576,0.002
+mean over models,E,mtd_modality,Combination,1393,0.108
+mean over models,E,mtd_modality,Single agent,5762,0.061
+mean over models,E,mtd_modality,all,7155,0.07
+mean over models,E,mtd_prior_info,No,5555,0.004
+mean over models,E,mtd_prior_info,all,5555,0.004
+mean over models,E,mtd_tox_multiplicity,Single,5544,0.0
+mean over models,E,mtd_tox_multiplicity,all,5544,0.0
+mean over models,E,obd_late_onset,No,14,0.067
+mean over models,E,obd_late_onset,all,14,0.067
+mean over models,E,obd_mtd_secondary,No,15,0.0
+mean over models,E,obd_mtd_secondary,all,15,0.0
+mean over models,E,obd_utility,No,57,0.0
+mean over models,E,obd_utility,Yes,20,0.18
+mean over models,E,obd_utility,all,77,0.057
+mean over models,D,obd_late_onset,No,3,0.0
+mean over models,D,obd_late_onset,all,3,0.0
+mean over models,D,obd_mtd_secondary,No,3,0.0
+mean over models,D,obd_mtd_secondary,all,3,0.0

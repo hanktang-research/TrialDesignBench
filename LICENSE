@@ -23,6 +23,6 @@ SOFTWARE.
 
 ---
 
-This MIT license covers the code in `code/`. The data in `data/` and the prompt
-templates in `prompts/` are licensed under the Creative Commons Attribution 4.0
+This MIT license covers the code in `code/`. The data in `data/`, the results in
+`results/` and the prompt templates in `prompts/` are licensed under the Creative Commons Attribution 4.0
 International License (CC BY 4.0): https://creativecommons.org/licenses/by/4.0/

@@ -1,9 +1,9 @@
 # TrialDesignBench
 
 Code and data for **TrialDesignBench: Benchmarking Language Models for Phase-I
-Trial Design Against Clinical Knowledge**, an expert-validated benchmark for evaluating large
-language models on Phase-I / Phase-I–II oncology dose-finding trial
-*design-method selection*.
+Trial Design Against Clinical Knowledge**, a benchmark for evaluating large
+language models on the selection of a dose-finding design for Phase I and
+Phase I/II oncology trials.
 
 Yihan Hank Tang\*, Peng Yang\*, Jiayi Xin\*, Tianqi Shang, Xuyang Chen,
 Ying Yuan, Yi Lian†, Qi Long†
@@ -13,106 +13,143 @@ University of Pennsylvania · The University of Texas MD Anderson Cancer Center
 Presented at the NeurIPS 2026 Workshop on World Models for High-Stakes Health
 (WMHS). This is a non-archival workshop contribution.
 
-For all 617 trials in the benchmark, this release provides the
-reference-standard design labels, the extracted structured fields used to build
-the model inputs, the exact prompt templates for every input configuration, and
-the code used to construct the reference standard and run the evaluation.
+This is **version 2** of the release and matches the revised manuscript. The
+release that accompanied the first version of the paper is kept under the git
+tag `v1.0`; see [Changes since v1.0](#changes-since-v10).
 
-## Contents
+## What is here
 
 ```
 data/
-  reference_standard.csv   617 trials, each with its reference-standard design
-                           label, the admissible design set, ranked tiers, and
-                           the decision-tree path that produced the label
-  structured_fields.csv    617 trials, each with the extracted structured
-                           fields used to build the model inputs (paper
-                           Appendix: Input Configurations)
-
+  reference_standard.csv     617 trials: whether the trial is dose-finding, and for the 490
+                             dose-finding trials the reference design, its class members and
+                             the decision-tree path that produced it
+  structured_fields.csv      617 trials: the fields shown to the models
 code/
-  tree_walker.py           the decision workflow as an executable,
-                           deterministic walker (paper Appendix: Decision
-                           Rules), including the single-agent-vs-combination
-                           monotonicity check used to score tree-walk
-                           (configuration D/E) responses. Self-contained.
-  normalize.py             method-name / class normalization utilities.
-                           Self-contained.
-  model_config.py          model roster and per-model token budgets.
-  runner.py                concurrent, checkpointed model-calling harness.
-                           Requires your own model-serving credentials to run
-                           (see "Using this release").
-  build_prompt.py          assembles the system/user prompt for every
-                           (trial, configuration) pair from the shipped data.
-  run_full_matrix.py       drives runner + build_prompt + tree_walker over all
-                           (model, configuration, trial) combinations.
-  full_report_v10.py       aggregates model outputs into the accuracy,
-                           balanced-accuracy, macro-F1, kappa, and node-
-                           deviation numbers reported in the paper.
-  reroute_v9.py            rule-derived reference-standard construction
-                           (decision-tree walk over the structured fields).
-  late_onset_rule_v9.py    deterministic late-onset (BOIN vs. TITE-BOIN)
-                           sub-rule (paper Appendix: Late-onset determination).
-  manual_lateonset_overrides.json   expert-review overrides folded into the
-                           late-onset rule.
-  apply_combination_node_correction.py + combination_node_correction.csv
-                           combination-node correction from expert review
-                           (single-agent vs. combination re-verification).
-  build_reference_standard.py   final BOIN -> 3+3 relabeling (fewer than three
-                           prespecified dose levels), producing
-                           reference_standard.csv.
-
+  prompts.py                 builds the prompt for a trial under configurations A to E
+  tree_walker.py             the decision tree as data, and the deterministic walker that maps
+                             a model's node answers to a leaf
+  labels.py                  method vocabulary, name normalisation, method-to-class map
+  models.py                  the five serving endpoints and their output-token caps
+  run.py                     calls the models; fixed retry policy; resumable
+  score.py                   computes every table in the paper
 prompts/
-  00_shared_blocks.md      shared system-prompt blocks (role, class taxonomy,
-                           decision tree, response schema) used across
-                           configurations
-  A_protocol_narrative.md      input configuration A
-  B_structured_fields.md       input configuration B
-  C_resolved_latents.md        input configuration C
-  D_workflow.md                input configuration D
-  E_workflow_plus_latents.md   input configuration E
+  direct_recommendation_ABC.md   verbatim system prompt and user templates, configurations A, B, C
+  decision_tree_DE.md            verbatim system prompt and user templates, configurations D, E
+results/
+  per_cell.csv               one row per model output: 5 models x 5 configurations x 617 trials
+                             x 3 runs = 46,275 rows
+  *.csv                      the tables computed from it (see below)
 ```
 
-## Using this release
+## Reproducing the tables in the paper
 
-- `data/*.csv` and `prompts/*.md` are usable as-is; no code needs to run to
-  read or reuse them.
-- `code/tree_walker.py`, `code/normalize.py`, and `code/model_config.py` are
-  self-contained and run directly against the shipped data.
-- `code/runner.py` and `code/run_full_matrix.py` call a model-serving layer;
-  running them end to end requires your own serving credentials, which this
-  release does not (and cannot) provide.
-- `code/reroute_v9.py`, `code/late_onset_rule_v9.py`,
-  `code/apply_combination_node_correction.py`,
-  `code/build_reference_standard.py`, and `code/build_prompt.py` are included
-  for algorithmic transparency: together they document how
-  `data/reference_standard.csv` and the `prompts/` templates were derived. They
-  reference intermediate working files from the benchmark's construction that
-  are not part of this release, so they are not standalone-executable from this
-  package alone. Their outputs — `data/reference_standard.csv` and
-  `prompts/*.md` — are provided and are complete and usable on their own.
+```
+pip install -r requirements.txt
+python code/score.py
+```
 
-## What is not included, and why
+This reads `results/per_cell.csv` and rewrites the other files in `results/`.
+It needs no model access and takes about a minute. The bootstrap seed is fixed,
+so the files come out identical.
 
-- **Protocol-excerpt and registry-summary narrative text** (substituted into
-  configurations A–E) is not redistributed. It is narrative text drawn from
-  each trial's own posted protocol, linked publication, or ClinicalTrials.gov
-  summary — not a structured field — and is directly retrievable per trial from
-  the public AACT database / ClinicalTrials.gov / PubMed via the trial's NCT ID
-  (in `reference_standard.csv`); `prompts/` gives the exact template each
-  excerpt is substituted into.
-- **Intermediate pipeline artifacts** referenced by the construction scripts
-  are internal working files from the benchmark's construction and are outside
-  the scope of this release.
-- **Raw per-trial model responses** are not included; they can be regenerated
-  by running `run_full_matrix.py` against the provided data and your own model
-  access.
+| Paper | File |
+|---|---|
+| Table 1, metrics averaged over models, and the always-BOIN-class baseline | `results/summary_by_config.csv` |
+| Tables 2, 4 and 5, per-model metrics with 95% intervals | `results/recommendation_task.csv` |
+| Table 3, label distribution | `data/reference_standard.csv`, column `label_primary` |
+| Table 6, node-level deviation | `results/node_deviation.csv` |
+| Table 7, non-dose-finding detection | `results/non_dose_finding_task.csv` |
+| Accuracy outside the BOIN class and within the late-onset class (Section 4.2) | `results/class_accuracy.csv` |
+| Malformed responses (Section 3.4) | `results/output_validity.csv` |
+
+`summary_by_config.csv` averages unrounded per-model values. The paper's
+averages are taken over the rounded per-model values, so a few entries differ
+by 0.001.
+
+## Running the models
+
+```
+export TRIALDESIGNBENCH_EXCERPT_DIR=/path/to/protocol_excerpts
+export DATABRICKS_HOST=https://<workspace>
+export DATABRICKS_PROFILE=<profile>
+python code/run.py --run 1
+python code/run.py --run 1 --check
+python code/score.py
+```
+
+`run.py` writes one JSON file per output under `results/run1/`. When raw
+outputs are present, `score.py` rebuilds `results/per_cell.csv` from them
+before computing the tables. Each run of the full matrix is 15,425 model calls.
+
+Two things are needed that this repository does not contain:
+
+- **Protocol excerpts.** Each prompt includes the background, rationale and
+  objectives text of the trial's posted protocol, one file per trial named
+  `<nct_id>.txt`. This text is not redistributed here. It can be retrieved for
+  each trial from ClinicalTrials.gov using the NCT ID in `data/`. Leading lines
+  that start with `#` are dropped; registry identifiers and names of dose-finding
+  designs are masked by `prompts.py` before the text is shown to a model.
+- **Model access.** The models were called through Databricks Model Serving.
+  The endpoint names are in `code/models.py`.
+
+No decoding parameter is sent, so each endpoint runs at its default settings
+and outputs vary from run to run. The paper reports the mean of three runs.
+
+## How outputs are scored
+
+- Configurations A, B and C return a design method. D and E return an answer
+  for each node of the decision tree plus a method; the walker follows the
+  node answers to a leaf, and the output is unusable if the answers do not form
+  a path to a leaf.
+- The method is mapped to its class (`code/labels.py`) and compared with the
+  class of the reference design, over the 490 dose-finding trials.
+- An output with no usable class counts as wrong. This covers a response that
+  is still malformed after three attempts, a dose-finding trial that the model
+  calls not dose-finding, a walk that does not reach a leaf, and a method
+  outside Classes 1 to 10.
+- Non-dose-finding detection is scored on all 617 trials for configurations A,
+  B and D. C and E are left out because their extra inputs are blank for every
+  non-dose-finding trial.
+
+The `outcome` column of `results/per_cell.csv` records which of these applied
+to each output, and `node_path` records the node answers for D and E.
+
+## Data notes
+
+- `reference_standard.csv`: `status` is `leaf` for the 490 dose-finding trials
+  and `out_of_scope` for the 127 others. `label_primary` is the reference
+  design, `admissible_set` all members of its class, `tree_path` the
+  reference answer at each node. `ai_ratio`, `interval_basis` and `m2_gate`
+  are the late-onset quantities given to the models in configurations C and E.
+- `structured_fields.csv`: the first fourteen fields after `nct_id` are shown
+  in configurations B to E. The remaining fields are shown in C and E only,
+  except `dec-dose-source` and `dec-dose-status`, which record how the dose
+  levels were obtained and are never shown.
+- The reference standard is rule-derived and expert-reviewed, as described in
+  the paper. The scripts that built it are not part of this version.
+
+## Changes since v1.0
+
+- Reference standard: 490 trials are dose-finding (475 before). A trial is a
+  combination when two or more agents each take more than one planned dose
+  level, which gives 93 combination labels. The late-onset accrual cut-off is
+  3. Class 1 trials are labelled BOIN; the separate 3+3 label is no longer used.
+- Prompts: design names and registry identifiers in the protocol excerpt are
+  masked. The combination and late-onset nodes of the tree prompt are reworded.
+  Configurations C and E receive the dose-escalated agents and their planned
+  dose levels in place of the regimen-modality field.
+- Evaluation: three runs of every model and configuration, bootstrap
+  intervals, a fixed retry policy, and a non-dose-finding detection task.
+- Code: reduced to the six modules above. The model outputs are released as
+  `results/per_cell.csv`.
 
 ## Data provenance
 
 The trial population and registry-derived fields are drawn from the public
 Aggregate Analysis of ClinicalTrials.gov (AACT) database (Tasneem et al., 2012;
 doi:10.1371/journal.pone.0033677). See the paper's corpus-construction section
-for the full selection methodology.
+for the selection method.
 
 ## Intended use
 
@@ -136,7 +173,8 @@ inform a real trial without review by a qualified biostatistician.
 
 ## License
 
-Code (`code/`) is released under the MIT License. Data (`data/`) and prompt
-templates (`prompts/`) are released under CC BY 4.0. See `LICENSE`. The
-reference-standard labels and structured fields are derived from the public
-AACT database; see AACT's own terms for the underlying registry data.
+Code (`code/`) is released under the MIT License. Data (`data/`), results
+(`results/`) and prompt templates (`prompts/`) are released under CC BY 4.0.
+See `LICENSE`. The reference-standard labels and structured fields are derived
+from the public AACT database; see AACT's own terms for the underlying
+registry data.
