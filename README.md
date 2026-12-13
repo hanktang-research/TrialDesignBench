@@ -75,12 +75,13 @@ export DATABRICKS_HOST=https://<workspace>
 export DATABRICKS_PROFILE=<profile>
 python code/run.py --run 1
 python code/run.py --run 1 --check
-python code/score.py
+python code/score.py --results runs
 ```
 
-`run.py` writes one JSON file per output under `results/run1/`. When raw
-outputs are present, `score.py` rebuilds `results/per_cell.csv` from them
-before computing the tables. Each run of the full matrix is 15,425 model calls.
+`run.py` writes one JSON file per output under `runs/run1/`, apart from the
+released `results/`, and `score.py --results runs` writes its tables there.
+Scoring stops if any run, model and configuration does not hold exactly one
+output per trial. Each run of the full matrix is 15,425 model calls.
 
 Two things are needed that this repository does not contain:
 
@@ -128,6 +129,45 @@ to each output, and `node_path` records the node answers for D and E.
   levels were obtained and are never shown.
 - The reference standard is rule-derived and expert-reviewed, as described in
   the paper. The scripts that built it are not part of this version.
+
+## Known limitations
+
+These were found in a review of the code and prompts after the runs were
+completed. The released results were produced with the prompts exactly as
+they are here, so the points below apply to every reported number.
+
+- **Output-format example.** The system prompts end with a filled-in example.
+  For A to C it names BOIN as the top method; for D and E it shows a
+  combination trial and omits the `dose_optimization` node, so it is not a
+  valid walk. Llama returned the example's top-3 list in 3,449 of its 5,553
+  A to C outputs.
+- **Fields in configuration B.** `B1.phase_i_goal` and the three
+  interpatient-interval fields were filled in by curators and take the value
+  `not_applicable` mostly for non-dose-finding trials. A two-line rule on
+  these fields alone detects non-dose-finding trials with 0.857 accuracy, so
+  the detection results for B and D partly reflect these fields.
+- **Escalation-gate text (C and E).** The text keeps a bracketed basis, which
+  for eight trials reads `accelerated_titration`.
+- **Protocol excerpts.** The section-marker lines of the excerpt files
+  (`--- [BACKGROUND] (...) ---`) are passed to the model. Masking of design
+  names covers the common names and spellings, not every variant.
+- **Method list.** A to C are given a flat method list; D and E are given the
+  same methods grouped into classes.
+- **Token caps.** GPT-5 and o3 have a cap of 6,144 output tokens for A to C
+  and 10,240 for D and E; the other models have 8,192 throughout
+  (`code/models.py`).
+- **Response parsing.** A JSON object inside a code fence or followed by
+  extra text is accepted; a response with text before the object is not, and
+  is requested again.
+- **Scoring.** Macro-F1 averages over every class that appears in the
+  reference or in the predictions. A tree walk that does not reach a leaf is
+  wrong even when the named method is right; counting the named method
+  instead would raise gpt-oss from 0.607 to 0.665 in D and from 0.845 to 0.869 in
+  E, and change every other entry by less than 0.02.
+- **Reference file.** Four non-dose-finding rows still carry a `tree_path`
+  (not used in scoring). NCT03340974 has `obd_utility=Yes` on its path while
+  its `B1.obd_basis` field says `non_utility_function`. Some `ai_ratio` ranges
+  are written high to low.
 
 ## Changes since v1.0
 

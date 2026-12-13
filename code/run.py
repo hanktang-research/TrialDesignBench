@@ -1,6 +1,6 @@
 """Run the evaluation: five configurations x five models x 617 trials, one output folder per run.
 
-Usage:  python run.py --run 1 [--models a,b] [--configs A,B] [--trials NCT...,NCT...] [--workers 10] [--pools gpt-5=28,o3=8] [--out results]
+Usage:  python run.py --run 1 [--models a,b] [--configs A,B] [--trials NCT...,NCT...] [--workers 10] [--pools gpt-5=28,o3=8] [--out runs]
         python run.py --run 1 --check        (completeness check only, no model calls)
 
 Needs DATABRICKS_HOST and a Databricks CLI profile (DATABRICKS_PROFILE) with access to the endpoints in models.py.
@@ -191,7 +191,7 @@ if __name__ == '__main__':
     ap.add_argument('--trials', default='', help='comma-separated NCT ids; default is all 617')
     ap.add_argument('--workers', type=int, default=10, help='concurrent calls per model')
     ap.add_argument('--pools', default='', help='per-model override of --workers, e.g. gpt-5=28,o3=8')
-    ap.add_argument('--out', default=f'{HERE}/../results')
+    ap.add_argument('--out', default=f'{HERE}/../runs', help='folder for raw outputs, kept apart from the released results/')
     ap.add_argument('--check', action='store_true')
     a = ap.parse_args()
     models, configs = a.models.split(','), a.configs.split(',')

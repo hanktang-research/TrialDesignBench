@@ -20,7 +20,8 @@ scope, walk failure, method without a class) is scored as the extra class 'NONE'
 Task 2, non-dose-finding detection (all trials; configurations A, B and D): the model's in_scope answer against the
 reference; non-dose-finding is the positive class. C and E are left out because their resolved inputs are blank for
 every non-dose-finding trial, which gives the answer away.
-Intervals: percentile bootstrap over trials; with several runs, a run is drawn at random for each resampled trial."""
+Intervals: percentile bootstrap over trials; with several runs, a run is drawn at random for each resampled trial.
+Scoring stops if a run, model and configuration does not hold exactly one output for each of the 617 trials."""
 import argparse, collections, csv, glob, json, os, sys
 import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -195,6 +196,13 @@ rng = np.random.default_rng(20261203)
 idx = collections.defaultdict(dict)
 for r in cells:
     idx[(r['model'], r['config'], r['run'])][r['nct_id']] = r
+# every run, model and configuration must hold exactly one output per trial
+_seen = collections.Counter((r['model'], r['config'], r['run'], r['nct_id']) for r in cells)
+if any(v > 1 for v in _seen.values()):
+    sys.exit(f'duplicate outputs in {PER_CELL}: {[k for k, v in _seen.items() if v > 1][:3]}')
+for _key, _got in idx.items():
+    if _key[2] in runs and set(_got) != set(ref):
+        sys.exit(f'incomplete: model {_key[0]}, configuration {_key[1]}, run {_key[2]} has {len(_got)} of {len(ref)} trials')
 fmt = lambda v, lo, hi: f'{100 * v:.1f} [{100 * lo:.1f}, {100 * hi:.1f}]'
 rec_rows, ndf_rows, val_rows, tok_rows, fail_rows, cls_rows, dev_rows = [], [], [], [], [], [], []
 means = collections.defaultdict(list)   # config -> per-model metric means
